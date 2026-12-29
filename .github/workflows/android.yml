@@ -12,6 +12,10 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
+        with:
+          # Reuse Gradle dependencies across pushes to the same branch.
+          # PRs and tags may read caches but never populate them.
+          cache-read-only: ${{ github.event_name != 'push' || github.ref_type != 'branch' }}
       - name: Core and server TDD
         run: |
           ./scripts/test-core.sh
